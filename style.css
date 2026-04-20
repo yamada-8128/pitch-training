@@ -1,0 +1,74 @@
+/* 鍵盤のコンテナ設定 */
+.piano-container {
+    width: 100%;
+    cursor: grab;
+}
+
+.piano-wrapper {
+    position: relative;
+    height: 250px;
+    display: flex;
+    /* 鍵盤全体の幅（動的に計算されますが、ここでは余裕を持たせます） */
+    width: max-content;
+}
+
+/* 白鍵 */
+.white-key {
+    width: 60px;
+    height: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 0 0 5px 5px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 10px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #888;
+    user-select: none;
+    transition: background-color 0.1s;
+}
+
+.white-key.active {
+    background-color: #e0e7ff;
+    border-bottom: 4px solid #4f46e5;
+}
+
+/* 黒鍵 */
+.black-key {
+    width: 40px;
+    height: 60%;
+    background: #1e293b;
+    border-radius: 0 0 3px 3px;
+    position: absolute;
+    z-index: 10;
+    margin-left: -20px; /* 白鍵の間に配置 */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 8px;
+    font-size: 9px;
+    color: white;
+    user-select: none;
+}
+
+.black-key.active {
+    background-color: #4f46e5;
+}
+
+/* スクロールバーのデザイン */
+.piano-container::-webkit-scrollbar {
+    height: 8px;
+}
+.piano-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+.piano-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
